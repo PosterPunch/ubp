@@ -15,6 +15,7 @@
 .legal .w>*{max-width:760px}
 .hero-img{aspect-ratio:4/5!important;max-width:520px;margin:0 auto 48px!important;display:block}
 @media(max-width:900px){.lk{visibility:hidden;transition:transform .3s,visibility 0s .3s}.lk.o{visibility:visible;transition:transform .3s}.ac img{aspect-ratio:16/10;object-position:top}.gg img{max-width:420px}}
+
 </style></noscript>
 <style>
 :root{--bg:#0A0A0A;--gold:#C5A15A;--gold2:#A68A50;--dk:#222;--mute:#888;--line:rgba(255,255,255,.13);--f:"scale-variable","Scale VF","Arial Narrow","Helvetica Neue",Arial,sans-serif;
@@ -98,6 +99,7 @@ section{padding:64px 0}.hero{padding-top:92px}.hg{grid-template-columns:1fr;gap:
 .bt{grid-template-columns:36px 1fr 24px 1fr;gap:8px}.bt .k{grid-column:2/-1;text-align:left}.fg4{grid-template-columns:1fr 1fr}.fg4>div:first-child{grid-column:1/-1}.nl form{grid-template-columns:1fr}.pt{grid-template-columns:1fr}.pt h4{padding:12px}.sh{gap:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
+<link rel="stylesheet" href="pages.css">
 </head>
 <body>
 <nav id="nav"><div class="w nv"><a href="index.html" aria-label="Underground Promotions home"><img src="images/logo.jpg" alt="Underground Boxing Promotions"></a>
@@ -107,7 +109,7 @@ section{padding:64px 0}.hero{padding-top:92px}.hg{grid-template-columns:1fr;gap:
     <a href="fighters.html">Fighters</a>
     <a href="watch.html">Watch</a>
     <a href="shop.html">Shop</a>
-    <a href="media.html">Media</a>
+    <a href="media.html">News</a>
     <a href="about.html">About</a>
     <a class="btn f" href="events.html">Tickets</a>
 </div></div></nav>
@@ -123,7 +125,7 @@ section{padding:64px 0}.hero{padding-top:92px}.hg{grid-template-columns:1fr;gap:
 
 <section id="fighters"><div class="w"><div class="sh"><span>04</span><h2>Meet the fighters</h2><a href="fighters.html">Fighter directory →</a></div><div id="s4"></div></div></section>
 
-<section id="news"><div class="w"><div class="sh"><span>05</span><h2>News & Media</h2><a href="media.html">All media →</a></div><div id="s5" class="mg"></div></div></section>
+<section id="news"><div class="w"><div class="sh"><span>05</span><h2>News</h2><a href="media.html">All media →</a></div><div id="s5" class="mg"></div></div></section>
 
 <section class="ab" id="about"><div class="w"><p class="eb" style="color:#0A0A0A">About</p><h2 style="margin-top:16px">Built for the fighters.<br>Driven by the fight.</h2><p>Underground Promotions brings competitive boxing, rising talent and unforgettable fight nights together. We give fighters a platform to compete and fans a reason to be there.</p><a class="btn" href="about.html">About us</a></div></section>
 
@@ -133,8 +135,8 @@ section{padding:64px 0}.hero{padding-top:92px}.hg{grid-template-columns:1fr;gap:
 </main>
 
 <footer><div class="w"><div class="fg4"><div><img src="images/logo.jpg" alt="Underground Boxing Promotions" style="height:68px;mix-blend-mode:lighten;margin-bottom:12px"><p style="color:#bbb;font-size:14px">Built for the fighters.<br>Driven by the fight.</p></div>
-<div><h4>EXPLORE</h4><ul><li><a href="events.html">Events</a></li><li><a href="fighters.html">Fighters</a></li><li><a href="watch.html">Watch</a></li><li><a href="shop.html">Shop</a></li><li><a href="media.html">News & Media</a></li></ul></div>
-<div><h4>COMPANY</h4><ul><li><a href="about.html">About</a></li><li><a href="#">Apply to fight</a></li><li><a href="#">Partners</a></li><li><a href="#">Contact</a></li><li><a href="#">FAQ</a></li></ul></div>
+<div><h4>EXPLORE</h4><ul><li><a href="events.html">Events</a></li><li><a href="fighters.html">Fighters</a></li><li><a href="watch.html">Watch</a></li><li><a href="shop.html">Shop</a></li><li><a href="media.html">News</a></li></ul></div>
+<div><h4>COMPANY</h4><ul><li><a href="about.html">About</a></li><li><a href="apply.html">Apply to fight</a></li><li><a href="#">Partners</a></li><li><a href="#">Contact</a></li><li><a href="#">FAQ</a></li></ul></div>
 <div><h4>FOLLOW</h4><ul><li style="color:#888">Social links added in admin</li></ul><h4 style="margin-top:20px">CONTACT</h4><ul><li style="color:#888">Email added in admin</li></ul></div></div>
 <div class="pt"><h4>PARTNERS</h4><div id="pl"><span style="color:#888;font-size:14px">Partners will be listed here.</span></div></div>
 <div class="lg"><span>© 2026 Underground Promotions</span><span>
@@ -152,11 +154,11 @@ const TICKET_URL="https://undergroundboxingorganization.com/products/asset-pack-
 const PPV_URL="https://undergroundboxingorganization.com/products/asset-pack-86385131522-example-product-2?variant=47729872666755&_pos=1&_sid=bdc1cd2ac&_ss=r";
 
 const EV=[
-{id:1,title:"Thakidd vs Oso",chip:"UBA Super Welterweight Championship",date:"2026-12-05T17:00:00-07:00",timed:1,doors:"4:00 PM",first:"5:00 PM",venue:"Copperstate Riding Club",city:"",tix:TICKET_URL,ppv:PPV_URL,
+{id:1,news:"news1.html",title:"Thakidd vs Oso",chip:"UBA Super Welterweight Championship",date:"2026-12-05T17:00:00-07:00",timed:1,doors:"4:00 PM",first:"5:00 PM",venue:"Copperstate Riding Club",city:"",tix:TICKET_URL,ppv:PPV_URL,
 bouts:[["Main event","Thakidd","Oso","UBA Super Welterweight Championship"],["Co-main","Tatakai","Conor Raney","UBA Super Middleweight Championship"],["Bout 3","JDP","Moore"],["Bout 4","Julian Allison","Davian “KT” Neal"],["Bout 5","Kevin Villarreal","Carlos Diaz"],["Bout 6","Niko “Hitman”","Lee “Reaper”"],["Bout 7","Kellz","Felipe “El Matador”"],["Bout 8","PJ","Darrus"]]},
-{id:2,title:"Back in Blood",chip:"Garza GDT vs Robbie Boy",date:"2027-02-20T00:00:00-07:00",timed:0,venue:"Copper State Riding Club",city:"Gilbert, AZ",tix:TICKET_URL,ppv:PPV_URL,
+{id:2,news:"news2.html",title:"Back in Blood",chip:"Garza GDT vs Robbie Boy",date:"2027-02-20T00:00:00-07:00",timed:0,venue:"Copper State Riding Club",city:"Gilbert, AZ",tix:TICKET_URL,ppv:PPV_URL,
 bouts:[["Main event","Garza GDT","Robbie Boy"],["Bout 2","Ziggy Johnson","Odd Danny"],["Bout 3","Gucci Bear","Cruz"]]},
-{id:3,title:"Tatakai vs JDP",chip:"UBO Middleweight Title",date:"2027-05-08T18:00:00-07:00",timed:1,doors:"5:00 PM",first:"6:00 PM",venue:"Venue to be announced",city:"Tucson, AZ",stream:"Live on Flash Media Sports",tix:TICKET_URL,ppv:PPV_URL,
+{id:3,news:"news3.html",title:"Tatakai vs JDP",chip:"UBO Middleweight Title",date:"2027-05-08T18:00:00-07:00",timed:1,doors:"5:00 PM",first:"6:00 PM",venue:"Venue to be announced",city:"Tucson, AZ",stream:"Live on Flash Media Sports",tix:TICKET_URL,ppv:PPV_URL,
 bouts:[["Main event","Kawakami Tatakai","JDP","UBO Middleweight Title"],["Co-main","Thakidd","Saiyan USA","UBO Welterweight Title"],["Bout 3","Ziggy Johnson","Cameraman Kev"],["Bout 4","Idris Virgo","Garza GTD"],["Bout 5","IWRI","Gucci Bear"]]}];
 
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -170,7 +172,7 @@ function hero(i){
         g.innerHTML=`<div><p class="eb">${i?"Upcoming":"Next event"} · ${E(e.chip)}</p><h1>${E(e.title)}</h1><p class="sub">${e.id==1?"Doors "+e.doors+" · First fight "+e.first:e.timed?"Doors "+e.doors+" · First fight "+e.first:"Fight card announced"}</p>
         <div class="mt"><div><b>DATE</b>${fd(e,{weekday:"short",month:"long",day:"numeric",year:"numeric"})}</div><div><b>VENUE</b>${E(e.venue)}</div>${e.city?`<div><b>CITY</b>${E(e.city)}</div>`:""}</div>
         <div class="sc" role="timer" aria-label="Time until ${E(e.title)}"><span class="l">${e.timed?"BELL IN":"STARTS IN"}</span><div class="c"><span id="d1">00</span><small>Days</small></div><div class="c"><span id="d2">00</span><small>Hours</small></div><div class="c"><span id="d3">00</span><small>Min</small></div><div class="c"><span id="d4">00</span><small>Sec</small></div></div>
-        <div class="cta"><a class="btn f" href="${e.tix}" target="_blank" rel="noopener">Buy tickets</a><a class="btn" href="${e.ppv}" target="_blank" rel="noopener">Watch PPV</a><a class="btn" href="#card" data-ev="${i}">View fight card</a></div></div><div class="pf"><img src="${P[e.id]}" alt="${E(e.title)} event poster"></div>`;
+        <div class="cta"><a class="btn f" href="${e.tix}" target="_blank" rel="noopener">Buy tickets</a><a class="btn" href="watch.html#event-${e.id}">Watch PPV</a><a class="btn" href="${e.news}">View fight card</a></div></div><div class="pf"><img src="${P[e.id]}" alt="${E(e.title)} event poster"></div>`;
         g.classList.remove("sw");tick();tabs()
     }, reduce||cur===i&&!g.innerHTML?0:300)
 }
@@ -211,7 +213,7 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-ev]");if(a
 card();
 
 /* EVENTS */
-$("s3").innerHTML=`<div class="eg">${EV.map((e,i)=>`<article class="ec rv"><img src="${P[e.id]}" alt="${E(e.title)} poster" loading="lazy"><div class="i"><p class="eb">${fd(e,{month:"long",day:"numeric",year:"numeric"})}</p><h3>${E(e.title)}</h3><p>${E(loc(e))}</p><p class="st">${e.tix?"Tickets on sale · PPV available":"Ticket link coming soon"}</p><div class="cta"><a class="btn f" href="${e.tix}" target="_blank" rel="noopener">Tickets</a><a class="btn" href="${e.ppv}" target="_blank" rel="noopener">Watch PPV</a><a class="btn" href="#card" data-ev="${i}">Fight card</a></div></div></article>`).join("")}</div>`;
+$("s3").innerHTML=`<div class="eg">${EV.map((e,i)=>`<article class="ec rv"><img src="${P[e.id]}" alt="${E(e.title)} poster" loading="lazy"><div class="i"><p class="eb">${fd(e,{month:"long",day:"numeric",year:"numeric"})}</p><h3>${E(e.title)}</h3><p>${E(loc(e))}</p><p class="st">${e.tix?"Tickets on sale · PPV available":"Ticket link coming soon"}</p><div class="cta"><a class="btn f" href="${e.tix}" target="_blank" rel="noopener">Tickets</a><a class="btn" href="watch.html#event-${e.id}">Watch PPV</a><a class="btn" href="${e.news}">Fight card</a></div></div></article>`).join("")}</div>`;
 
 /* FIGHTERS (Top 4) */
 const seen={};
