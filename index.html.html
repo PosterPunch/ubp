@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Underground Promotions | Boxing Events, Fighters, Tickets</title>
+<meta name="description" content="Underground Boxing Promotions. Fight nights in Arizona: December 5, February 20 and May 8.">
+<style>
+/* FONT SLOT: add licensed file at fonts/ScaleVF.woff2. Scale VF is NOT loaded in this preview (fallback stack in use). */
+@font-face{font-family:"Scale VF";src:local("Scale VF"),url("fonts/ScaleVF.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#0A0A0A;--gold:#C5A15A;--gold2:#A68A50;--dk:#222;--mute:#888;--line:rgba(255,255,255,.13);--f:"Scale VF","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+--ch:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--bg)}
+body{background:var(--bg);color:#fff;font-family:var(--f);line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}button{font-family:inherit}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.w{max-width:1200px;margin:0 auto;padding:0 28px}
+.eb{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.btn{display:inline-block;padding:15px 28px;font:700 12px var(--f);letter-spacing:.2em;text-transform:uppercase;background:none;color:#fff;border:0;cursor:pointer;clip-path:var(--ch);box-shadow:inset 0 0 0 1px var(--gold);transition:.2s;text-align:center}
+.btn.f{background:var(--gold);color:#0A0A0A}.btn:hover{background:#fff;color:#0A0A0A}.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+section{padding:96px 0}section+section{border-top:1px solid var(--line)}
+.sh{display:flex;align-items:baseline;gap:20px;padding-bottom:20px;margin-bottom:44px;border-bottom:1px solid var(--gold2)}
+.sh span{color:var(--gold);font-weight:800;font-size:14px;letter-spacing:.2em}.sh h2{font-size:clamp(30px,5vw,56px);font-weight:900;text-transform:uppercase;line-height:1}
+.sh a{margin-left:auto;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.empty{border:1px dashed var(--gold2);padding:36px 28px;color:var(--mute);max-width:560px}.empty b{display:block;color:#fff;font-size:20px;text-transform:uppercase;margin-bottom:6px}
+.rv{opacity:0;transform:translateY(24px);transition:.8s}.rv.in{opacity:1;transform:none}
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:80;padding-top:env(safe-area-inset-top,0px);transition:.3s}nav.s{background:rgba(10,10,10,.95);border-bottom:1px solid var(--gold2)}
+.nv{display:flex;align-items:center;height:72px}.nv img{height:44px;mix-blend-mode:lighten}
+.lk{display:flex;gap:28px;margin-left:auto;align-items:center}.lk a:not(.btn){font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;padding:6px 0;border-bottom:2px solid transparent;transition:.2s}.lk a:not(.btn):hover{border-color:var(--gold)}
+.lk .btn{padding:11px 20px;color:#0A0A0A}.bg{display:none;margin-left:auto;background:none;border:1px solid var(--gold);color:#fff;font:700 11px var(--f);letter-spacing:.2em;padding:10px 14px}
+/* hero */
+.hero{min-height:100svh;padding:100px 0 32px;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(55% 60% at 75% 45%,#241d0f,transparent 70%);border:0}
+.hg{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hg>div:first-child{transition:opacity .45s}.hg.sw>*{opacity:0}.hg>*{transition:opacity .45s}
+.hero h1{font-size:clamp(46px,8vw,112px);font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-.02em;margin:16px 0 8px}
+.sub{color:#ccc;font-size:17px;margin-bottom:28px}
+.mt{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:12px 44px;margin-bottom:28px;font-size:15px}.mt b{display:block;font-size:10px;letter-spacing:.3em;color:var(--gold);margin-bottom:2px}
+.sc{display:inline-flex;border:1px solid var(--gold);clip-path:var(--ch);margin-bottom:30px}
+.sc .l{writing-mode:vertical-rl;transform:rotate(180deg);background:var(--gold);color:#0A0A0A;font-size:10px;font-weight:800;letter-spacing:.3em;padding:8px 6px}
+.sc .c{padding:12px 24px;border-left:1px solid var(--line)}.sc .c:first-of-type{border:0}.sc span{display:block;font-size:clamp(34px,5vw,58px);font-weight:900;color:var(--gold);line-height:1;font-variant-numeric:tabular-nums}.sc small{font-size:9px;letter-spacing:.3em;color:var(--mute);text-transform:uppercase}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.pf{justify-self:end;width:min(100%,440px);position:relative}.pf img{width:100%;aspect-ratio:4/5;object-fit:cover;clip-path:var(--ch);background:#141414}.pf::before{content:"";position:absolute;inset:-10px 10px 10px -10px;border:1px solid var(--gold2);clip-path:var(--ch);z-index:-1}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.tab{background:none;border:0;border-top:1px solid var(--line);color:#aaa;text-align:left;padding:14px 0 0;cursor:pointer;position:relative}
+.tab b{display:block;font-size:11px;letter-spacing:.24em;color:var(--mute)}.tab span{font-weight:800;text-transform:uppercase;font-size:15px}.tab.on{color:#fff}.tab.on b{color:var(--gold)}
+.tab::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--gold)}.tab.on::before{width:100%}.tab.on.ap::before{width:0;animation:pg 9s linear forwards}@keyframes pg{to{width:100%}}
+/* main event */
+.me{display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:center;text-align:center;padding:48px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.me h3{font-size:clamp(34px,6.5vw,88px);font-weight:900;text-transform:uppercase;line-height:.9}.me .vs{color:var(--gold);font-weight:900;font-size:clamp(20px,3vw,34px);border:1px solid var(--gold);padding:12px 16px;clip-path:var(--ch)}
+.sp{display:flex;justify-content:center;gap:12px 44px;flex-wrap:wrap;margin-top:24px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#ccc}.sp b{color:var(--gold)}
+/* card */
+.tb{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}.tb button{padding:12px 18px;background:none;border:1px solid var(--line);color:#bbb;font:700 11px var(--f);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}.tb button.on{background:var(--gold);border-color:var(--gold);color:#0A0A0A}
+.inf{display:flex;gap:12px 40px;flex-wrap:wrap;margin-bottom:12px;font-size:13px;color:#ccc}.inf b{color:var(--gold);letter-spacing:.2em;font-size:10px;margin-right:8px}
+.bt{display:grid;grid-template-columns:60px 1fr 40px 1fr 190px;gap:16px;align-items:center;padding:22px 8px;border-bottom:1px solid var(--line);transition:.2s}.bt:hover{background:#15130c;border-color:var(--gold2)}
+.bt .no{color:var(--gold);font-weight:800;font-size:18px}.bt .nm{font-size:clamp(18px,2.4vw,30px);font-weight:900;text-transform:uppercase;line-height:1}.bt .nm.r{text-align:right}.bt .x{color:var(--mute);font-weight:800;text-align:center;font-size:13px}
+.bt .k{text-align:right;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#bbb}
+/* events */
+.eg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.ec{display:flex;flex-direction:column;border:1px solid var(--line);background:#101010}.ec img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.ec .i{padding:22px;display:flex;flex-direction:column;gap:6px;flex:1}.ec h3{font-size:26px;font-weight:900;text-transform:uppercase;line-height:1}.ec p{color:#bbb;font-size:14px}.ec .st{color:var(--gold);font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin:8px 0 14px}.ec .cta{margin-top:auto}
+/* fighters */
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px}
+.fc{border-top:2px solid var(--gold);padding-top:14px}.fc .p{aspect-ratio:3/4;background:#141414;display:grid;place-items:center;font-size:56px;font-weight:900;color:#2c2c2c;transition:.2s}.fc:hover .p{color:var(--gold2)}
+.fc h3{font-size:20px;font-weight:900;text-transform:uppercase;margin:12px 0 4px;line-height:1.05}.fc p{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+/* media / news */
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.mg img{aspect-ratio:4/5;object-fit:cover;width:100%}
+/* about */
+.ab{background:var(--gold);color:#0A0A0A;border:0!important}.ab h2{font-size:clamp(44px,9vw,120px);font-weight:900;text-transform:uppercase;line-height:.88;letter-spacing:-.025em}
+.ab p{font-size:20px;max-width:46ch;margin:32px 0 28px}.ab .btn{color:#0A0A0A;box-shadow:inset 0 0 0 2px #0A0A0A}.ab .btn:hover{background:#0A0A0A;color:#fff}
+/* newsletter */
+.nl form{display:grid;grid-template-columns:1fr 1.5fr auto;gap:20px;max-width:880px;margin-top:28px;align-items:end}
+.nl input[type=text],.nl input[type=email]{background:transparent;border:0;border-bottom:1px solid var(--gold);padding:16px 2px;color:#fff;font:inherit;min-width:0}.nl input::placeholder{color:#777}
+.nl label{grid-column:1/-1;font-size:13px;color:#aaa;display:flex;gap:10px}.ms{margin-top:14px;color:var(--gold);font-weight:700}
+/* footer */
+footer{padding:72px 0 32px;border-top:1px solid var(--gold)}
+.fg4{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px}footer h4{font-size:10px;letter-spacing:.3em;color:var(--gold);margin-bottom:14px}footer ul{padding:0}footer li{list-style:none;margin-bottom:8px;font-size:14px;color:#ccc}footer li a:hover{color:var(--gold)}
+.pt{margin-top:52px;display:grid;grid-template-columns:auto 1fr;border:1px solid var(--gold2)}.pt h4{margin:0;background:var(--gold);color:#0A0A0A;padding:20px 24px;font-weight:900;font-size:13px;display:grid;place-items:center}
+.pt div{display:flex;flex-wrap:wrap;gap:12px;padding:14px 18px;align-items:center}.pt a{padding:11px 20px;border:1px solid var(--line);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#bbb}.pt a:hover{border-color:var(--gold);color:var(--gold)}
+.lg{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;font-size:12px;color:var(--mute)}
+@media(max-width:900px){.w{padding:0 20px}.bg{display:block}.lk{position:fixed;left:0;right:0;top:calc(72px + env(safe-area-inset-top,0px));bottom:0;background:#0A0A0A;flex-direction:column;align-items:flex-start;padding:32px 24px;gap:22px;transform:translateX(100%);transition:.3s}.lk.o{transform:none}.lk a:not(.btn){font-size:24px;font-weight:900}
+section{padding:64px 0}.hero{padding-top:92px}.hg{grid-template-columns:1fr;gap:28px}.pf{order:-1;justify-self:center;width:min(70%,300px)}.mt{grid-template-columns:1fr 1fr}.sc .c{padding:10px 12px}
+.tabs{gap:10px}.tab span{font-size:12px}.me{grid-template-columns:1fr;gap:14px}.eg,.mg{grid-template-columns:1fr}.eg .ec,.mg img{max-width:420px}
+.bt{grid-template-columns:36px 1fr 24px 1fr;gap:8px}.bt .k{grid-column:2/-1;text-align:left}.fg4{grid-template-columns:1fr 1fr}.fg4>div:first-child{grid-column:1/-1}.nl form{grid-template-columns:1fr}.pt{grid-template-columns:1fr}.pt h4{padding:12px}.sh{gap:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="w nv"><a href="#top" aria-label="Underground Promotions home"><img src="__LOGO__" alt="Underground Boxing Promotions"></a>
+<button class="bg" id="bg" aria-expanded="false" aria-controls="lk">MENU</button>
+<div class="lk" id="lk"><a href="#events">Events</a><a href="#fighters">Fighters</a><a href="#watch">Watch</a><a href="#shop">Shop</a><a href="#media">Media</a><a href="#about">About</a><a class="btn f" href="#events">Tickets</a></div></div></nav>
+<main id="top">
+<header class="hero"><div class="w"><div class="hg" id="hg"></div><div class="tabs" id="tabs"></div></div></header>
+<section id="main"><div class="w"><div class="sh"><span>01</span><h2>Main event</h2></div><div id="s1"></div></div></section>
+<section id="card"><div class="w"><div class="sh"><span>02</span><h2>Fight cards</h2></div><div id="s2"></div></div></section>
+<section id="events"><div class="w"><div class="sh"><span>03</span><h2>Events</h2></div><div id="s3"></div></div></section>
+<section id="fighters"><div class="w"><div class="sh"><span>04</span><h2>Meet the fighters</h2><a href="#">Fighter directory →</a></div><div id="s4"></div></div></section>
+<section id="media"><div class="w"><div class="sh"><span>05</span><h2>Media</h2><a href="#">All media →</a></div><div id="s5"></div></div></section>
+<section id="news"><div class="w"><div class="sh"><span>06</span><h2>News</h2><a href="#">All news →</a></div><div class="empty"><b>No news yet</b>Announcements and results will be posted here.</div></div></section>
+<section class="ab" id="about"><div class="w"><p class="eb" style="color:#0A0A0A">About</p><h2 style="margin-top:16px">Built for the fighters.<br>Driven by the fight.</h2><p>Underground Promotions brings competitive boxing, rising talent and unforgettable fight nights together. We give fighters a platform to compete and fans a reason to be there.</p><a class="btn" href="#">About us</a></div></section>
+<section class="nl" id="newsletter"><div class="w"><p class="eb">Newsletter</p><h2 style="font-size:clamp(36px,6vw,76px);font-weight:900;text-transform:uppercase;line-height:.9;margin-top:12px">Never miss a fight night</h2>
+<form id="nf" novalidate><input type="text" placeholder="First name (optional)" aria-label="First name (optional)" autocomplete="given-name"><input type="email" name="e" placeholder="Email address" aria-label="Email address" autocomplete="email"><button class="btn f" type="submit">Subscribe</button>
+<label><input type="checkbox" id="cs"> I agree to receive emails from Underground Promotions. I can unsubscribe at any time.</label></form><p class="ms" id="ms" role="status"></p></div></section>
+</main>
+<footer><div class="w"><div class="fg4"><div><img src="__LOGO__" alt="Underground Boxing Promotions" style="height:68px;mix-blend-mode:lighten;margin-bottom:12px"><p style="color:#bbb;font-size:14px">Built for the fighters.<br>Driven by the fight.</p></div>
+<div><h4>EXPLORE</h4><ul><li><a href="#events">Events</a></li><li><a href="#fighters">Fighters</a></li><li><a href="#watch">Watch</a></li><li><a href="#shop">Shop</a></li><li><a href="#news">News</a></li></ul></div>
+<div><h4>COMPANY</h4><ul><li><a href="#about">About</a></li><li><a href="#">Apply to fight</a></li><li><a href="#">Partners</a></li><li><a href="#">Contact</a></li><li><a href="#">FAQ</a></li></ul></div>
+<div><h4>FOLLOW</h4><ul><li style="color:#888">Social links added in admin</li></ul><h4 style="margin-top:20px">CONTACT</h4><ul><li style="color:#888">Email added in admin</li></ul></div></div>
+<div class="pt"><h4>PARTNERS</h4><div id="pl"><span style="color:#888;font-size:14px">Partners will be listed here.</span></div></div>
+<div class="lg"><span>© 2026 Underground Promotions</span><span><a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Cookies</a> · <a href="#">Ticket terms</a> · <a href="#">Refunds</a></span></div></div></footer>
+<script>
+/* DATA LAYER: all three events come from the posters. Swap for Supabase queries. Ticket URLs and PPV URLs now included. Times assume Arizona (UTC-7). */
+const P={1:"1.jpg",2:"2.jpg",3:"3.jpg"};
+const TICKET_URL="https://undergroundboxingorganization.com/products/asset-pack-86385131522-example-product-4";
+const PPV_URL="https://undergroundboxingorganization.com/products/asset-pack-86385131522-example-product-2?variant=47729872666755&_pos=1&_sid=bdc1cd2ac&_ss=r";
+const EV=[
+{id:1,title:"Thakidd vs Oso",chip:"UBA Super Welterweight Championship",date:"2026-12-05T17:00:00-07:00",timed:1,doors:"4:00 PM",first:"5:00 PM",venue:"Copperstate Riding Club",city:"",tix:TICKET_URL,ppv:PPV_URL,
+bouts:[["Main event","Thakidd","Oso","UBA Super Welterweight Championship"],["Co-main","Tatakai","Conor Raney","UBA Super Middleweight Championship"],["Bout 3","JDP","Moore"],["Bout 4","Julian Allison","Davian “KT” Neal"],["Bout 5","Kevin Villarreal","Carlos Diaz"],["Bout 6","Niko “Hitman”","Lee “Reaper”"],["Bout 7","Kellz","Felipe “El Matador”"],["Bout 8","PJ","Darrus"]]},
+{id:2,title:"Back in Blood",chip:"Garza GDT vs Robbie Boy",date:"2027-02-20T00:00:00-07:00",timed:0,venue:"Copper State Riding Club",city:"Gilbert, AZ",tix:TICKET_URL,ppv:PPV_URL,
+bouts:[["Main event","Garza GDT","Robbie Boy"],["Bout 2","Ziggy Johnson","Odd Danny"],["Bout 3","Gucci Bear","Cruz"]]},
+{id:3,title:"Tatakai vs JDP",chip:"UBO Middleweight Title",date:"2027-05-08T18:00:00-07:00",timed:1,doors:"5:00 PM",first:"6:00 PM",venue:"Venue to be announced",city:"Tucson, AZ",stream:"Live on Flash Media Sports",tix:TICKET_URL,ppv:PPV_URL,
+bouts:[["Main event","Kawakami Tatakai","JDP","UBO Middleweight Title"],["Co-main","Thakidd","Saiyan USA","UBO Welterweight Title"],["Bout 3","Ziggy Johnson","Cameraman Kev"],["Bout 4","Idris Virgo","Garza GTD"],["Bout 5","IWRI","Gucci Bear"]]}];
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fd=(e,o)=>new Date(e.date).toLocaleDateString("en-CA",Object.assign({timeZone:"America/Phoenix"},o));
+const loc=e=>[e.venue,e.city].filter(Boolean).join(", ");
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;let cur=0,auto=!reduce,rot;
+function hero(i){cur=i;const e=EV[i],g=$("hg");g.classList.add("sw");setTimeout(()=>{
+g.innerHTML=`<div><p class="eb">${i?"Upcoming":"Next event"} · ${E(e.chip)}</p><h1>${E(e.title)}</h1><p class="sub">${e.id==1?"Doors "+e.doors+" · First fight "+e.first:e.timed?"Doors "+e.doors+" · First fight "+e.first:"Fight card announced"}</p>
+<div class="mt"><div><b>DATE</b>${fd(e,{weekday:"short",month:"long",day:"numeric",year:"numeric"})}</div><div><b>VENUE</b>${E(e.venue)}</div>${e.city?`<div><b>CITY</b>${E(e.city)}</div>`:""}</div>
+<div class="sc" role="timer" aria-label="Time until ${E(e.title)}"><span class="l">${e.timed?"BELL IN":"STARTS IN"}</span><div class="c"><span id="d1">00</span><small>Days</small></div><div class="c"><span id="d2">00</span><small>Hours</small></div><div class="c"><span id="d3">00</span><small>Min</small></div><div class="c"><span id="d4">00</span><small>Sec</small></div></div>
+<div class="cta"><a class="btn f" href="${e.tix}" target="_blank" rel="noopener">Buy tickets</a><a class="btn" href="${e.ppv}" target="_blank" rel="noopener">Watch PPV</a><a class="btn" href="#card" data-ev="${i}">View fight card</a></div></div><div class="pf"><img src="${P[e.id]}" alt="${E(e.title)} event poster"></div>`;
+g.classList.remove("sw");tick();tabs()},reduce||cur===i&&!g.innerHTML?0:300)}
+function tabs(){$("tabs").innerHTML=EV.map((e,i)=>`<button class="tab ${i==cur?"on"+(auto?" ap":""):""}" data-i="${i}" aria-label="Show ${E(e.title)}"><b>${fd(e,{month:"short",day:"numeric"}).toUpperCase()}</b><span>${E(e.title)}</span></button>`).join("")}
+function tick(){const e=EV[cur],t=new Date(e.date)-Date.now(),p=n=>String(n).padStart(2,"0");if(!$("d1"))return;
+if(t<=0){document.querySelector(".sc").outerHTML=`<p class="eb" style="font-size:15px;margin-bottom:30px">Fight night is here.</p>`;return}
+$("d1").textContent=p(Math.floor(t/864e5));$("d2").textContent=p(Math.floor(t/36e5%24));$("d3").textContent=p(Math.floor(t/6e4%60));$("d4").textContent=p(Math.floor(t/1e3%60))}
+function go(i){hero(i);clearInterval(rot);if(auto)rot=setInterval(()=>hero((cur+1)%EV.length),9000)}
+$("tabs").onclick=e=>{const b=e.target.closest(".tab");if(b){auto=false;go(+b.dataset.i)}};
+$("hero")||0;document.querySelector(".hero").onmouseenter=()=>{auto=false;clearInterval(rot);tabs()};
+setInterval(tick,1000);
+/* sections */
+const m=EV[0].bouts[0];
+$("s1").innerHTML=`<p class="eb" style="text-align:center;margin-bottom:20px">${E(m[3])}</p><div class="me rv"><h3>${E(m[1])}</h3><span class="vs">VS</span><h3>${E(m[2])}</h3></div><div class="sp"><span><b>Date</b> ${fd(EV[0],{month:"long",day:"numeric",year:"numeric"})}</span><span><b>Venue</b> ${E(EV[0].venue)}</span><span><b>Records</b> To be added</span></div>`;
+let sel=0;function card(){const e=EV[sel];$("s2").innerHTML=`<div class="tb" role="tablist">${EV.map((x,i)=>`<button class="${i==sel?"on":""}" data-s="${i}">${fd(x,{month:"short",day:"numeric"})} · ${E(x.title)}</button>`).join("")}</div>
+<div class="inf"><span><b>VENUE</b>${E(loc(e))}</span>${e.timed?`<span><b>DOORS</b>${e.doors}</span><span><b>FIRST FIGHT</b>${e.first}</span>`:""}${e.stream?`<span><b>WATCH</b>${e.stream}</span>`:""}</div>
+${e.bouts.map((b,i)=>`<div class="bt"><span class="no">${String(i+1).padStart(2,"0")}</span><div class="nm">${E(b[1])}</div><span class="x">VS</span><div class="nm r">${E(b[2])}</div><div class="k">${b[0]}${b[3]?"<br>"+E(b[3]):""}</div></div>`).join("")}`}
+$("s2").onclick=e=>{const b=e.target.closest("[data-s]");if(b){sel=+b.dataset.s;card()}};
+document.addEventListener("click",e=>{const a=e.target.closest("[data-ev]");if(a){sel=+a.dataset.ev;card()}});card();
+$("s3").innerHTML=`<div class="eg">${EV.map((e,i)=>`<article class="ec rv"><img src="${P[e.id]}" alt="${E(e.title)} poster" loading="lazy"><div class="i"><p class="eb">${fd(e,{month:"long",day:"numeric",year:"numeric"})}</p><h3>${E(e.title)}</h3><p>${E(loc(e))}</p><p class="st">${e.tix?"Tickets on sale · PPV available":"Ticket link coming soon"}</p><div class="cta"><a class="btn f" href="${e.tix}" target="_blank" rel="noopener">Tickets</a><a class="btn" href="${e.ppv}" target="_blank" rel="noopener">Watch PPV</a><a class="btn" href="#card" data-ev="${i}">Fight card</a></div></div></article>`).join("")}</div>`;
+const seen={};EV.forEach((e,i)=>e.bouts.slice(0,2).forEach(b=>[b[1],b[2]].forEach(n=>{if(!seen[n])seen[n]=i})));
+$("s4").innerHTML=`<div class="fg">${Object.entries(seen).map(([n,i])=>`<a class="fc rv" href="#"><div class="p">${E(n[0])}</div><h3>${E(n)}</h3><p>Next: ${fd(EV[i],{month:"short",day:"numeric"})}</p></a>`).join("")}</div>`;
+$("s5").innerHTML=`<p class="eb" style="margin-bottom:18px">Event artwork</p><div class="mg">${EV.map(e=>`<img class="rv" src="${P[e.id]}" alt="${E(e.title)} poster" loading="lazy">`).join("")}</div>`;
+addEventListener("scroll",()=>$("nav").classList.toggle("s",scrollY>40),{passive:true});
+$("bg").onclick=()=>$("bg").setAttribute("aria-expanded",$("lk").classList.toggle("o"));$("lk").onclick=e=>{if(e.target.tagName==="A")$("lk").classList.remove("o")};
+$("nf").onsubmit=e=>{e.preventDefault();const m=$("ms");if(!/^\S+@\S+\.\S+$/.test(e.target.e.value.trim()))return m.textContent="Please enter a valid email address.";if(!$("cs").checked)return m.textContent="Please tick the consent box.";
+/* TODO: POST to a server route (double opt-in + unsubscribe). Not connected. */m.textContent="Not connected yet. This form is ready for your email platform."};
+const io=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.1});document.querySelectorAll(".rv").forEach(x=>io.observe(x));
+go(0);
+</script>
+</body>
+</html>
