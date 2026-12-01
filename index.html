@@ -6,7 +6,7 @@
 <title>Underground Promotions | Boxing Events, Fighters, Tickets</title>
 <meta name="description" content="Underground Boxing Promotions. Fight nights in Arizona: December 5, February 20 and May 8.">
 <style>
-/* FONT SLOT: add licensed file at fonts/ScaleVF.woff2. Scale VF is NOT loaded in this preview (fallback stack in use). */
+/* FONT SLOT: Ensure fonts/ScaleVF.woff2 exists in your folder for this to load */
 @font-face{font-family:"Scale VF";src:local("Scale VF"),url("fonts/ScaleVF.woff2") format("woff2");font-weight:100 900;font-display:swap}
 :root{--bg:#0A0A0A;--gold:#C5A15A;--gold2:#A68A50;--dk:#222;--mute:#888;--line:rgba(255,255,255,.13);--f:"Scale VF","Arial Narrow","Helvetica Neue",Arial,sans-serif;
 --ch:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
@@ -63,7 +63,13 @@ nav{position:fixed;inset:0 0 auto;z-index:80;padding-top:env(safe-area-inset-top
 .fc{border-top:2px solid var(--gold);padding-top:14px}.fc .p{aspect-ratio:3/4;background:#141414;display:grid;place-items:center;font-size:56px;font-weight:900;color:#2c2c2c;transition:.2s}.fc:hover .p{color:var(--gold2)}
 .fc h3{font-size:20px;font-weight:900;text-transform:uppercase;margin:12px 0 4px;line-height:1.05}.fc p{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 /* media / news */
-.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.mg img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.mg article{background:#101010;border:1px solid var(--line);display:flex;flex-direction:column}
+.mg img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.mg .content{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.mg h3{font-size:20px;font-weight:900;text-transform:uppercase;line-height:1.1}
+.mg p{color:#bbb;font-size:14px;flex:1}
+.mg .btn{margin-top:10px;align-self:flex-start}
 /* about */
 .ab{background:var(--gold);color:#0A0A0A;border:0!important}.ab h2{font-size:clamp(44px,9vw,120px);font-weight:900;text-transform:uppercase;line-height:.88;letter-spacing:-.025em}
 .ab p{font-size:20px;max-width:46ch;margin:32px 0 28px}.ab .btn{color:#0A0A0A;box-shadow:inset 0 0 0 2px #0A0A0A}.ab .btn:hover{background:#0A0A0A;color:#fff}
@@ -85,33 +91,57 @@ section{padding:64px 0}.hero{padding-top:92px}.hg{grid-template-columns:1fr;gap:
 </style>
 </head>
 <body>
-<nav id="nav"><div class="w nv"><a href="#top" aria-label="Underground Promotions home"><img src="__LOGO__" alt="Underground Boxing Promotions"></a>
+<nav id="nav"><div class="w nv"><a href="index.html" aria-label="Underground Promotions home"><img src="__LOGO__" alt="Underground Boxing Promotions"></a>
 <button class="bg" id="bg" aria-expanded="false" aria-controls="lk">MENU</button>
-<div class="lk" id="lk"><a href="#events">Events</a><a href="#fighters">Fighters</a><a href="#watch">Watch</a><a href="#shop">Shop</a><a href="#media">Media</a><a href="#about">About</a><a class="btn f" href="#events">Tickets</a></div></div></nav>
+<div class="lk" id="lk">
+    <a href="events.html">Events</a>
+    <a href="fighters.html">Fighters</a>
+    <a href="watch.html">Watch</a>
+    <a href="shop.html">Shop</a>
+    <a href="media.html">Media</a>
+    <a href="index.html#about">About</a>
+    <a class="btn f" href="events.html">Tickets</a>
+</div></div></nav>
+
 <main id="top">
 <header class="hero"><div class="w"><div class="hg" id="hg"></div><div class="tabs" id="tabs"></div></div></header>
+
 <section id="main"><div class="w"><div class="sh"><span>01</span><h2>Main event</h2></div><div id="s1"></div></div></section>
+
 <section id="card"><div class="w"><div class="sh"><span>02</span><h2>Fight cards</h2></div><div id="s2"></div></div></section>
-<section id="events"><div class="w"><div class="sh"><span>03</span><h2>Events</h2></div><div id="s3"></div></div></section>
-<section id="fighters"><div class="w"><div class="sh"><span>04</span><h2>Meet the fighters</h2><a href="#">Fighter directory →</a></div><div id="s4"></div></div></section>
-<section id="media"><div class="w"><div class="sh"><span>05</span><h2>Media</h2><a href="#">All media →</a></div><div id="s5"></div></div></section>
-<section id="news"><div class="w"><div class="sh"><span>06</span><h2>News</h2><a href="#">All news →</a></div><div class="empty"><b>No news yet</b>Announcements and results will be posted here.</div></div></section>
+
+<section id="events"><div class="w"><div class="sh"><span>03</span><h2>Events</h2><a href="events.html">All events →</a></div><div id="s3"></div></div></section>
+
+<section id="fighters"><div class="w"><div class="sh"><span>04</span><h2>Meet the fighters</h2><a href="fighters.html">Fighter directory →</a></div><div id="s4"></div></div></section>
+
+<section id="news"><div class="w"><div class="sh"><span>05</span><h2>News & Media</h2><a href="media.html">All media →</a></div><div id="s5" class="mg"></div></div></section>
+
 <section class="ab" id="about"><div class="w"><p class="eb" style="color:#0A0A0A">About</p><h2 style="margin-top:16px">Built for the fighters.<br>Driven by the fight.</h2><p>Underground Promotions brings competitive boxing, rising talent and unforgettable fight nights together. We give fighters a platform to compete and fans a reason to be there.</p><a class="btn" href="#">About us</a></div></section>
+
 <section class="nl" id="newsletter"><div class="w"><p class="eb">Newsletter</p><h2 style="font-size:clamp(36px,6vw,76px);font-weight:900;text-transform:uppercase;line-height:.9;margin-top:12px">Never miss a fight night</h2>
 <form id="nf" novalidate><input type="text" placeholder="First name (optional)" aria-label="First name (optional)" autocomplete="given-name"><input type="email" name="e" placeholder="Email address" aria-label="Email address" autocomplete="email"><button class="btn f" type="submit">Subscribe</button>
 <label><input type="checkbox" id="cs"> I agree to receive emails from Underground Promotions. I can unsubscribe at any time.</label></form><p class="ms" id="ms" role="status"></p></div></section>
 </main>
+
 <footer><div class="w"><div class="fg4"><div><img src="__LOGO__" alt="Underground Boxing Promotions" style="height:68px;mix-blend-mode:lighten;margin-bottom:12px"><p style="color:#bbb;font-size:14px">Built for the fighters.<br>Driven by the fight.</p></div>
-<div><h4>EXPLORE</h4><ul><li><a href="#events">Events</a></li><li><a href="#fighters">Fighters</a></li><li><a href="#watch">Watch</a></li><li><a href="#shop">Shop</a></li><li><a href="#news">News</a></li></ul></div>
+<div><h4>EXPLORE</h4><ul><li><a href="events.html">Events</a></li><li><a href="fighters.html">Fighters</a></li><li><a href="watch.html">Watch</a></li><li><a href="shop.html">Shop</a></li><li><a href="media.html">News & Media</a></li></ul></div>
 <div><h4>COMPANY</h4><ul><li><a href="#about">About</a></li><li><a href="#">Apply to fight</a></li><li><a href="#">Partners</a></li><li><a href="#">Contact</a></li><li><a href="#">FAQ</a></li></ul></div>
 <div><h4>FOLLOW</h4><ul><li style="color:#888">Social links added in admin</li></ul><h4 style="margin-top:20px">CONTACT</h4><ul><li style="color:#888">Email added in admin</li></ul></div></div>
 <div class="pt"><h4>PARTNERS</h4><div id="pl"><span style="color:#888;font-size:14px">Partners will be listed here.</span></div></div>
-<div class="lg"><span>© 2026 Underground Promotions</span><span><a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Cookies</a> · <a href="#">Ticket terms</a> · <a href="#">Refunds</a></span></div></div></footer>
+<div class="lg"><span>© 2026 Underground Promotions</span><span>
+    <a href="privacy.html">Privacy</a> · 
+    <a href="terms.html">Terms</a> · 
+    <a href="cookies.html">Cookies</a> · 
+    <a href="ticketterms.html">Ticket terms</a> · 
+    <a href="refunds.html">Refunds</a>
+</span></div></div></footer>
+
 <script>
-/* DATA LAYER: all three events come from the posters. Swap for Supabase queries. Ticket URLs and PPV URLs now included. Times assume Arizona (UTC-7). */
+/* DATA LAYER */
 const P={1:"1.jpg",2:"2.jpg",3:"3.jpg"};
 const TICKET_URL="https://undergroundboxingorganization.com/products/asset-pack-86385131522-example-product-4";
 const PPV_URL="https://undergroundboxingorganization.com/products/asset-pack-86385131522-example-product-2?variant=47729872666755&_pos=1&_sid=bdc1cd2ac&_ss=r";
+
 const EV=[
 {id:1,title:"Thakidd vs Oso",chip:"UBA Super Welterweight Championship",date:"2026-12-05T17:00:00-07:00",timed:1,doors:"4:00 PM",first:"5:00 PM",venue:"Copperstate Riding Club",city:"",tix:TICKET_URL,ppv:PPV_URL,
 bouts:[["Main event","Thakidd","Oso","UBA Super Welterweight Championship"],["Co-main","Tatakai","Conor Raney","UBA Super Middleweight Championship"],["Bout 3","JDP","Moore"],["Bout 4","Julian Allison","Davian “KT” Neal"],["Bout 5","Kevin Villarreal","Carlos Diaz"],["Bout 6","Niko “Hitman”","Lee “Reaper”"],["Bout 7","Kellz","Felipe “El Matador”"],["Bout 8","PJ","Darrus"]]},
@@ -119,41 +149,103 @@ bouts:[["Main event","Thakidd","Oso","UBA Super Welterweight Championship"],["Co
 bouts:[["Main event","Garza GDT","Robbie Boy"],["Bout 2","Ziggy Johnson","Odd Danny"],["Bout 3","Gucci Bear","Cruz"]]},
 {id:3,title:"Tatakai vs JDP",chip:"UBO Middleweight Title",date:"2027-05-08T18:00:00-07:00",timed:1,doors:"5:00 PM",first:"6:00 PM",venue:"Venue to be announced",city:"Tucson, AZ",stream:"Live on Flash Media Sports",tix:TICKET_URL,ppv:PPV_URL,
 bouts:[["Main event","Kawakami Tatakai","JDP","UBO Middleweight Title"],["Co-main","Thakidd","Saiyan USA","UBO Welterweight Title"],["Bout 3","Ziggy Johnson","Cameraman Kev"],["Bout 4","Idris Virgo","Garza GTD"],["Bout 5","IWRI","Gucci Bear"]]}];
+
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fd=(e,o)=>new Date(e.date).toLocaleDateString("en-CA",Object.assign({timeZone:"America/Phoenix"},o));
 const loc=e=>[e.venue,e.city].filter(Boolean).join(", ");
 const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;let cur=0,auto=!reduce,rot;
-function hero(i){cur=i;const e=EV[i],g=$("hg");g.classList.add("sw");setTimeout(()=>{
-g.innerHTML=`<div><p class="eb">${i?"Upcoming":"Next event"} · ${E(e.chip)}</p><h1>${E(e.title)}</h1><p class="sub">${e.id==1?"Doors "+e.doors+" · First fight "+e.first:e.timed?"Doors "+e.doors+" · First fight "+e.first:"Fight card announced"}</p>
-<div class="mt"><div><b>DATE</b>${fd(e,{weekday:"short",month:"long",day:"numeric",year:"numeric"})}</div><div><b>VENUE</b>${E(e.venue)}</div>${e.city?`<div><b>CITY</b>${E(e.city)}</div>`:""}</div>
-<div class="sc" role="timer" aria-label="Time until ${E(e.title)}"><span class="l">${e.timed?"BELL IN":"STARTS IN"}</span><div class="c"><span id="d1">00</span><small>Days</small></div><div class="c"><span id="d2">00</span><small>Hours</small></div><div class="c"><span id="d3">00</span><small>Min</small></div><div class="c"><span id="d4">00</span><small>Sec</small></div></div>
-<div class="cta"><a class="btn f" href="${e.tix}" target="_blank" rel="noopener">Buy tickets</a><a class="btn" href="${e.ppv}" target="_blank" rel="noopener">Watch PPV</a><a class="btn" href="#card" data-ev="${i}">View fight card</a></div></div><div class="pf"><img src="${P[e.id]}" alt="${E(e.title)} event poster"></div>`;
-g.classList.remove("sw");tick();tabs()},reduce||cur===i&&!g.innerHTML?0:300)}
-function tabs(){$("tabs").innerHTML=EV.map((e,i)=>`<button class="tab ${i==cur?"on"+(auto?" ap":""):""}" data-i="${i}" aria-label="Show ${E(e.title)}"><b>${fd(e,{month:"short",day:"numeric"}).toUpperCase()}</b><span>${E(e.title)}</span></button>`).join("")}
-function tick(){const e=EV[cur],t=new Date(e.date)-Date.now(),p=n=>String(n).padStart(2,"0");if(!$("d1"))return;
-if(t<=0){document.querySelector(".sc").outerHTML=`<p class="eb" style="font-size:15px;margin-bottom:30px">Fight night is here.</p>`;return}
-$("d1").textContent=p(Math.floor(t/864e5));$("d2").textContent=p(Math.floor(t/36e5%24));$("d3").textContent=p(Math.floor(t/6e4%60));$("d4").textContent=p(Math.floor(t/1e3%60))}
-function go(i){hero(i);clearInterval(rot);if(auto)rot=setInterval(()=>hero((cur+1)%EV.length),9000)}
+
+function hero(i){
+    cur=i;const e=EV[i],g=$("hg");g.classList.add("sw");
+    setTimeout(()=>{
+        g.innerHTML=`<div><p class="eb">${i?"Upcoming":"Next event"} · ${E(e.chip)}</p><h1>${E(e.title)}</h1><p class="sub">${e.id==1?"Doors "+e.doors+" · First fight "+e.first:e.timed?"Doors "+e.doors+" · First fight "+e.first:"Fight card announced"}</p>
+        <div class="mt"><div><b>DATE</b>${fd(e,{weekday:"short",month:"long",day:"numeric",year:"numeric"})}</div><div><b>VENUE</b>${E(e.venue)}</div>${e.city?`<div><b>CITY</b>${E(e.city)}</div>`:""}</div>
+        <div class="sc" role="timer" aria-label="Time until ${E(e.title)}"><span class="l">${e.timed?"BELL IN":"STARTS IN"}</span><div class="c"><span id="d1">00</span><small>Days</small></div><div class="c"><span id="d2">00</span><small>Hours</small></div><div class="c"><span id="d3">00</span><small>Min</small></div><div class="c"><span id="d4">00</span><small>Sec</small></div></div>
+        <div class="cta"><a class="btn f" href="${e.tix}" target="_blank" rel="noopener">Buy tickets</a><a class="btn" href="${e.ppv}" target="_blank" rel="noopener">Watch PPV</a><a class="btn" href="#card" data-ev="${i}">View fight card</a></div></div><div class="pf"><img src="${P[e.id]}" alt="${E(e.title)} event poster"></div>`;
+        g.classList.remove("sw");tick();tabs()
+    }, reduce||cur===i&&!g.innerHTML?0:300)
+}
+
+function tabs(){
+    $("tabs").innerHTML=EV.map((e,i)=>`<button class="tab ${i==cur?"on"+(auto?" ap":""):""}" data-i="${i}" aria-label="Show ${E(e.title)}"><b>${fd(e,{month:"short",day:"numeric"}).toUpperCase()}</b><span>${E(e.title)}</span></button>`).join("")
+}
+
+function tick(){
+    const e=EV[cur],t=new Date(e.date)-Date.now(),p=n=>String(n).padStart(2,"0");if(!$("d1"))return;
+    if(t<=0){document.querySelector(".sc").outerHTML=`<p class="eb" style="font-size:15px;margin-bottom:30px">Fight night is here.</p>`;return}
+    $("d1").textContent=p(Math.floor(t/864e5));$("d2").textContent=p(Math.floor(t/36e5%24));$("d3").textContent=p(Math.floor(t/6e4%60));$("d4").textContent=p(Math.floor(t/1e3%60))
+}
+
+function go(i){
+    hero(i);
+    clearInterval(rot);
+    // UPDATED TO 6500ms (6.5 seconds)
+    if(auto)rot=setInterval(()=>hero((cur+1)%EV.length),6500)
+}
+
 $("tabs").onclick=e=>{const b=e.target.closest(".tab");if(b){auto=false;go(+b.dataset.i)}};
-$("hero")||0;document.querySelector(".hero").onmouseenter=()=>{auto=false;clearInterval(rot);tabs()};
+document.querySelector(".hero").onmouseenter=()=>{auto=false;clearInterval(rot);tabs()};
 setInterval(tick,1000);
-/* sections */
+
+/* SECTIONS */
 const m=EV[0].bouts[0];
 $("s1").innerHTML=`<p class="eb" style="text-align:center;margin-bottom:20px">${E(m[3])}</p><div class="me rv"><h3>${E(m[1])}</h3><span class="vs">VS</span><h3>${E(m[2])}</h3></div><div class="sp"><span><b>Date</b> ${fd(EV[0],{month:"long",day:"numeric",year:"numeric"})}</span><span><b>Venue</b> ${E(EV[0].venue)}</span><span><b>Records</b> To be added</span></div>`;
-let sel=0;function card(){const e=EV[sel];$("s2").innerHTML=`<div class="tb" role="tablist">${EV.map((x,i)=>`<button class="${i==sel?"on":""}" data-s="${i}">${fd(x,{month:"short",day:"numeric"})} · ${E(x.title)}</button>`).join("")}</div>
-<div class="inf"><span><b>VENUE</b>${E(loc(e))}</span>${e.timed?`<span><b>DOORS</b>${e.doors}</span><span><b>FIRST FIGHT</b>${e.first}</span>`:""}${e.stream?`<span><b>WATCH</b>${e.stream}</span>`:""}</div>
-${e.bouts.map((b,i)=>`<div class="bt"><span class="no">${String(i+1).padStart(2,"0")}</span><div class="nm">${E(b[1])}</div><span class="x">VS</span><div class="nm r">${E(b[2])}</div><div class="k">${b[0]}${b[3]?"<br>"+E(b[3]):""}</div></div>`).join("")}`}
+
+let sel=0;
+function card(){
+    const e=EV[sel];
+    $("s2").innerHTML=`<div class="tb" role="tablist">${EV.map((x,i)=>`<button class="${i==sel?"on":""}" data-s="${i}">${fd(x,{month:"short",day:"numeric"})} · ${E(x.title)}</button>`).join("")}</div>
+    <div class="inf"><span><b>VENUE</b>${E(loc(e))}</span>${e.timed?`<span><b>DOORS</b>${e.doors}</span><span><b>FIRST FIGHT</b>${e.first}</span>`:""}${e.stream?`<span><b>WATCH</b>${e.stream}</span>`:""}</div>
+    ${e.bouts.map((b,i)=>`<div class="bt"><span class="no">${String(i+1).padStart(2,"0")}</span><div class="nm">${E(b[1])}</div><span class="x">VS</span><div class="nm r">${E(b[2])}</div><div class="k">${b[0]}${b[3]?"<br>"+E(b[3]):""}</div></div>`).join("")}`
+}
 $("s2").onclick=e=>{const b=e.target.closest("[data-s]");if(b){sel=+b.dataset.s;card()}};
-document.addEventListener("click",e=>{const a=e.target.closest("[data-ev]");if(a){sel=+a.dataset.ev;card()}});card();
+document.addEventListener("click",e=>{const a=e.target.closest("[data-ev]");if(a){sel=+a.dataset.ev;card()}});
+card();
+
+/* EVENTS */
 $("s3").innerHTML=`<div class="eg">${EV.map((e,i)=>`<article class="ec rv"><img src="${P[e.id]}" alt="${E(e.title)} poster" loading="lazy"><div class="i"><p class="eb">${fd(e,{month:"long",day:"numeric",year:"numeric"})}</p><h3>${E(e.title)}</h3><p>${E(loc(e))}</p><p class="st">${e.tix?"Tickets on sale · PPV available":"Ticket link coming soon"}</p><div class="cta"><a class="btn f" href="${e.tix}" target="_blank" rel="noopener">Tickets</a><a class="btn" href="${e.ppv}" target="_blank" rel="noopener">Watch PPV</a><a class="btn" href="#card" data-ev="${i}">Fight card</a></div></div></article>`).join("")}</div>`;
-const seen={};EV.forEach((e,i)=>e.bouts.slice(0,2).forEach(b=>[b[1],b[2]].forEach(n=>{if(!seen[n])seen[n]=i})));
-$("s4").innerHTML=`<div class="fg">${Object.entries(seen).map(([n,i])=>`<a class="fc rv" href="#"><div class="p">${E(n[0])}</div><h3>${E(n)}</h3><p>Next: ${fd(EV[i],{month:"short",day:"numeric"})}</p></a>`).join("")}</div>`;
-$("s5").innerHTML=`<p class="eb" style="margin-bottom:18px">Event artwork</p><div class="mg">${EV.map(e=>`<img class="rv" src="${P[e.id]}" alt="${E(e.title)} poster" loading="lazy">`).join("")}</div>`;
+
+/* FIGHTERS (Top 4) */
+const seen={};
+EV.forEach((e,i)=>e.bouts.slice(0,2).forEach(b=>[b[1],b[2]].forEach(n=>{
+    if(!seen[n])seen[n]=i
+})));
+const top4Fighters = Object.entries(seen).slice(0, 4);
+$("s4").innerHTML=`<div class="fg">${top4Fighters.map(([n,i])=>`<a class="fc rv" href="fighters.html"><div class="p">${E(n[0])}</div><h3>${E(n)}</h3><p>Next: ${fd(EV[i],{month:"short",day:"numeric"})}</p></a>`).join("")}</div>
+<div style="text-align:center;margin-top:40px"><a class="btn" href="fighters.html">View All Fighters</a></div>`;
+
+/* NEWS & MEDIA (3 Articles) */
+$("s5").innerHTML=`${EV.map((e,i)=>`
+    <article class="rv">
+        <img src="${P[e.id]}" alt="${E(e.title)} poster" loading="lazy">
+        <div class="content">
+            <p class="eb">${fd(e,{month:"long",day:"numeric",year:"numeric"})}</p>
+            <h3>${E(e.title)}</h3>
+            <p>Underground Promotions is excited to announce our next major fight night: ${E(e.title)}. Headlined by ${E(e.bouts[0][1])} vs ${E(e.bouts[0][2])}, this event promises to deliver action from the opening bell to the final round.</p>
+            <a href="media.html" class="btn">Read More</a>
+        </div>
+    </article>
+`).join("")}`;
+
+/* NAVIGATION & FOOTER */
 addEventListener("scroll",()=>$("nav").classList.toggle("s",scrollY>40),{passive:true});
-$("bg").onclick=()=>$("bg").setAttribute("aria-expanded",$("lk").classList.toggle("o"));$("lk").onclick=e=>{if(e.target.tagName==="A")$("lk").classList.remove("o")};
-$("nf").onsubmit=e=>{e.preventDefault();const m=$("ms");if(!/^\S+@\S+\.\S+$/.test(e.target.e.value.trim()))return m.textContent="Please enter a valid email address.";if(!$("cs").checked)return m.textContent="Please tick the consent box.";
-/* TODO: POST to a server route (double opt-in + unsubscribe). Not connected. */m.textContent="Not connected yet. This form is ready for your email platform."};
-const io=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.1});document.querySelectorAll(".rv").forEach(x=>io.observe(x));
+$("bg").onclick=()=>$("bg").setAttribute("aria-expanded",$("lk").classList.toggle("o"));
+$("lk").onclick=e=>{if(e.target.tagName==="A")$("lk").classList.remove("o")};
+
+/* NEWSLETTER */
+$("nf").onsubmit=e=>{
+    e.preventDefault();const m=$("ms");
+    if(!/^\S+@\S+\.\S+$/.test(e.target.e.value.trim()))return m.textContent="Please enter a valid email address.";
+    if(!$("cs").checked)return m.textContent="Please tick the consent box.";
+    m.textContent="Not connected yet. This form is ready for your email platform."
+};
+
+/* REVEAL ANIMATION */
+const io=new IntersectionObserver(a=>a.forEach(x=>{
+    if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}
+}),{threshold:.1});
+document.querySelectorAll(".rv").forEach(x=>io.observe(x));
+
 go(0);
 </script>
 </body>
