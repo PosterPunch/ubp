@@ -5,10 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Underground Promotions | Boxing Events, Fighters, Tickets</title>
 <meta name="description" content="Underground Boxing Promotions. Fight nights in Arizona: December 5, February 20 and May 8.">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/bsy6mwh.css">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="images/favicon.png">
+<noscript><style>.rv{opacity:1!important;transform:none!important}
+/* fixes */
+.btn:focus-visible{outline:0;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px var(--gold)}
+.legal .w>*{max-width:760px}
+.hero-img{aspect-ratio:4/5!important;max-width:520px;margin:0 auto 48px!important;display:block}
+@media(max-width:900px){.lk{visibility:hidden;transition:transform .3s,visibility 0s .3s}.lk.o{visibility:visible;transition:transform .3s}.ac img{aspect-ratio:16/10;object-position:top}.gg img{max-width:420px}}
+</style></noscript>
 <style>
-/* FONT SLOT: Ensure fonts/ScaleVF.woff2 exists in your folder for this to load */
-@font-face{font-family:"Scale VF";src:local("Scale VF"),url("fonts/ScaleVF.woff2") format("woff2");font-weight:100 900;font-display:swap}
-:root{--bg:#0A0A0A;--gold:#C5A15A;--gold2:#A68A50;--dk:#222;--mute:#888;--line:rgba(255,255,255,.13);--f:"Scale VF","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+:root{--bg:#0A0A0A;--gold:#C5A15A;--gold2:#A68A50;--dk:#222;--mute:#888;--line:rgba(255,255,255,.13);--f:"scale-variable","Scale VF","Arial Narrow","Helvetica Neue",Arial,sans-serif;
 --ch:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--bg)}
 body{background:var(--bg);color:#fff;font-family:var(--f);line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -91,7 +100,7 @@ section{padding:64px 0}.hero{padding-top:92px}.hg{grid-template-columns:1fr;gap:
 </style>
 </head>
 <body>
-<nav id="nav"><div class="w nv"><a href="index.html" aria-label="Underground Promotions home"><img src="__LOGO__" alt="Underground Boxing Promotions"></a>
+<nav id="nav"><div class="w nv"><a href="index.html" aria-label="Underground Promotions home"><img src="images/logo.jpg" alt="Underground Boxing Promotions"></a>
 <button class="bg" id="bg" aria-expanded="false" aria-controls="lk">MENU</button>
 <div class="lk" id="lk">
     <a href="events.html">Events</a>
@@ -123,7 +132,7 @@ section{padding:64px 0}.hero{padding-top:92px}.hg{grid-template-columns:1fr;gap:
 <label><input type="checkbox" id="cs"> I agree to receive emails from Underground Promotions. I can unsubscribe at any time.</label></form><p class="ms" id="ms" role="status"></p></div></section>
 </main>
 
-<footer><div class="w"><div class="fg4"><div><img src="__LOGO__" alt="Underground Boxing Promotions" style="height:68px;mix-blend-mode:lighten;margin-bottom:12px"><p style="color:#bbb;font-size:14px">Built for the fighters.<br>Driven by the fight.</p></div>
+<footer><div class="w"><div class="fg4"><div><img src="images/logo.jpg" alt="Underground Boxing Promotions" style="height:68px;mix-blend-mode:lighten;margin-bottom:12px"><p style="color:#bbb;font-size:14px">Built for the fighters.<br>Driven by the fight.</p></div>
 <div><h4>EXPLORE</h4><ul><li><a href="events.html">Events</a></li><li><a href="fighters.html">Fighters</a></li><li><a href="watch.html">Watch</a></li><li><a href="shop.html">Shop</a></li><li><a href="media.html">News & Media</a></li></ul></div>
 <div><h4>COMPANY</h4><ul><li><a href="about.html">About</a></li><li><a href="#">Apply to fight</a></li><li><a href="#">Partners</a></li><li><a href="#">Contact</a></li><li><a href="#">FAQ</a></li></ul></div>
 <div><h4>FOLLOW</h4><ul><li style="color:#888">Social links added in admin</li></ul><h4 style="margin-top:20px">CONTACT</h4><ul><li style="color:#888">Email added in admin</li></ul></div></div>
@@ -228,7 +237,7 @@ $("s5").innerHTML=`${EV.map((e,i)=>`
 `).join("")}`;
 
 /* NAVIGATION & FOOTER */
-addEventListener("scroll",()=>$("nav").classList.toggle("s",scrollY>40),{passive:true});
+addEventListener("scroll",()=>$("nav").classList.toggle("s",scrollY>40||!document.getElementById("hg")),{passive:true});
 $("bg").onclick=()=>$("bg").setAttribute("aria-expanded",$("lk").classList.toggle("o"));
 $("lk").onclick=e=>{if(e.target.tagName==="A")$("lk").classList.remove("o")};
 
@@ -248,5 +257,6 @@ document.querySelectorAll(".rv").forEach(x=>io.observe(x));
 
 go(0);
 </script>
+<script>document.getElementById("nav").classList.toggle("s",!document.getElementById("hg"));</script>
 </body>
 </html>
