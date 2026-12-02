@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fighters | Underground Promotions</title>
+<meta name="description" content="BoxTrack: the Underground Promotions fighter database.">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/bsy6mwh.css">
 <meta name="theme-color" content="#0A0A0A">
@@ -69,28 +70,29 @@ section{padding:64px 0}.about-hero{padding-top:120px}.about-content{grid-templat
 <div class="lk" id="lk">
     <a href="events.html">Events</a>
     <a href="fighters.html">Fighters</a>
-    <a href="watch.html">Watch</a>
+    <a href="watch.html">Watch</a><a href="behind-the-bell.html">Behind the Bell</a>
     <a href="shop.html">Shop</a>
     <a href="media.html">News</a>
     <a href="about.html">About</a>
-    <a class="btn f" href="events.html">Tickets</a>
+    <a class="btn f" href="tickets.html">Tickets</a>
 </div></div></nav>
 
-<main><header class="pi"><div class="w"><p class="eb">The roster</p><h1>Fighters</h1><p class="l">Every fighter on an announced Underground Promotions card. Records will be added once verified.</p></div></header><section><div class="w"><div class="sh"><span>01</span><h2>Directory</h2></div><div class="tool"><input id="q" type="search" placeholder="Search fighters" aria-label="Search fighters"><select id="ev" aria-label="Filter by event"></select><select id="so" aria-label="Sort"><option value="az">A to Z</option><option value="za">Z to A</option></select><span class="n" id="ct"></span></div><div class="fl" id="fl"></div></div></section>
-<script src="data.js"></script><script>
-const M={};EV.forEach(e=>e.bouts.forEach(b=>[[b[1],b[2]],[b[2],b[1]]].forEach(([n,o])=>{(M[n]=M[n]||{name:n,main:0,fx:[]}).fx.push({e,o,t:b[0]});if(/Main|Co-main/.test(b[0]))M[n].main=1})));
-const FS=Object.values(M),$=i=>document.getElementById(i);
+<main><header class="pi"><div class="w"><p class="eb">BoxTrack</p><h1>Fighters</h1><p class="l">The Underground Promotions fighter database. Every fighter has a profile with their record, next fight and fight history. Records appear once they are verified.</p></div></header><section><div class="w"><div class="sh"><span>01</span><h2>Directory</h2></div><div class="tool"><input id="q" type="search" placeholder="Search fighters" aria-label="Search fighters"><select id="ev" aria-label="Filter by event"></select><select id="so" aria-label="Sort"><option value="az">A to Z</option><option value="za">Z to A</option><option value="next">Next fight</option></select><span class="n" id="ct"></span></div><div class="fl" id="fl"></div></div></section>
+<style>.fcd .p{padding:0;overflow:hidden}.fcd .p img,.fcd .p .ph45{grid-area:1/1;width:100%;height:100%;object-fit:cover}.fcd .p .badge{z-index:2}</style>
+<script src="data.js"></script><script src="boxtrack.js"></script><script>
+const $=i=>document.getElementById(i),nextOf=f=>{const b=bouts(f).filter(b=>new Date(b.e.date)>Date.now()-6*36e5).sort((a,b)=>new Date(a.e.date)-new Date(b.e.date));return b[0]};
 $("ev").innerHTML='<option value="">All events</option>'+EV.map(e=>`<option value="${e.id}">${fd(e,{month:"short",day:"numeric"})} · ${E(e.title)}</option>`).join("");
-function draw(){const q=$("q").value.trim().toLowerCase(),ev=$("ev").value;let l=FS.filter(x=>x.name.toLowerCase().includes(q)&&(!ev||x.fx.some(f=>f.e.id==ev)));l.sort((a,b)=>a.name.localeCompare(b.name));if($("so").value==="za")l.reverse();
+function draw(){const q=norm($("q").value),ev=$("ev").value;let l=FIGHTERS.filter(f=>norm([f.name,f.nick,f.full].join(" ")).includes(q)&&(!ev||bouts(f).some(b=>b.e.id==ev)));
+const so=$("so").value;l.sort((a,b)=>so==="next"?((nextOf(a)?new Date(nextOf(a).e.date):9e15)-(nextOf(b)?new Date(nextOf(b).e.date):9e15))||a.name.localeCompare(b.name):a.name.localeCompare(b.name));if(so==="za")l.reverse();
 $("ct").textContent=l.length+" fighter"+(l.length==1?"":"s");
-$("fl").innerHTML=l.length?l.map(x=>`<article class="fcd"><div class="p">${E(x.name[0])}${x.main?'<span class="badge">Headliner</span>':""}</div><div class="b"><h3>${E(x.name)}</h3><span class="rec">Record to be added</span>${x.fx.map(f=>`<a class="fx" href="${f.e.news}"><b>${fd(f.e,{month:"short",day:"numeric"}).toUpperCase()} · ${f.t.toUpperCase()}</b>vs ${E(f.o)}</a>`).join("")}</div></article>`).join(""):'<div class="empty"><b>No fighters found</b>Try a different name or event.</div>'}
-["input","change"].forEach(t=>document.querySelector(".tool").addEventListener(t,draw));draw();
+$("fl").innerHTML=l.length?l.map(f=>{const n=nextOf(f),h=bouts(f).some(b=>/Main|Co-main/.test(b.tag));return`<a class="fcd" href="fighter-${f.slug}.html"><div class="p">${photo(f)}${h?'<span class="badge">Headliner</span>':""}</div><div class="b"><h3>${E(f.name)}</h3>${f.nick?`<span class="rec" style="color:var(--gold)">“${E(f.nick)}”</span>`:""}<span class="rec">Record pending</span>${n?`<span style="font-size:13px;color:#ccc;border-top:1px solid var(--line);padding-top:9px;margin-top:4px"><b style="display:block;color:var(--gold);font-size:10px;letter-spacing:.2em">NEXT · ${fd(n.e,{month:"short",day:"numeric"}).toUpperCase()}</b>vs ${E(n.opp)}</span>`:""}</div></a>`}).join(""):'<div class="empty" style="grid-column:1/-1"><b>No fighters found</b>Try a different name or event.</div>'}
+document.querySelector(".tool").addEventListener("input",draw);document.querySelector(".tool").addEventListener("change",draw);draw();
 </script></main>
 
 <footer><div class="w"><div class="fg4"><div><img src="images/logo.png" alt="Underground Boxing Promotions" style="height:68px;margin-bottom:12px"><p style="color:#bbb;font-size:14px">Built for the fighters.<br>Driven by the fight.</p></div>
-<div><h4>EXPLORE</h4><ul><li><a href="events.html">Events</a></li><li><a href="fighters.html">Fighters</a></li><li><a href="watch.html">Watch</a></li><li><a href="shop.html">Shop</a></li><li><a href="media.html">News</a></li></ul></div>
-<div><h4>COMPANY</h4><ul><li><a href="about.html">About</a></li><li><a href="apply.html">Apply to fight</a></li><li><a href="#">Partners</a></li><li><a href="#">Contact</a></li><li><a href="#">FAQ</a></li></ul></div>
-<div><h4>FOLLOW</h4><ul><li style="color:#888">Social links added in admin</li></ul><h4 style="margin-top:20px">CONTACT</h4><ul><li style="color:#888">Email added in admin</li></ul></div></div>
+<div><h4>EXPLORE</h4><ul><li><a href="events.html">Events</a></li><li><a href="fighters.html">Fighters</a></li><li><a href="watch.html">Watch</a></li><li><a href="behind-the-bell.html">Behind the Bell</a></li><li><a href="tickets.html">Tickets</a></li><li><a href="shop.html">Shop</a></li><li><a href="media.html">News</a></li></ul></div>
+<div><h4>COMPANY</h4><ul><li><a href="about.html">About</a></li><li><a href="apply.html">Apply to fight</a></li></ul></div>
+<div><h4>FOLLOW</h4><ul><li><a href="https://www.instagram.com/ubppromotions/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://x.com/ubppromotions" target="_blank" rel="noopener">X</a></li><li><a href="https://www.youtube.com/@ubppromotions" target="_blank" rel="noopener">YouTube</a></li></ul><h4 style="margin-top:20px">CONTACT</h4><ul><li><a href="mailto:contact@undergroundpromotions.com">contact@undergroundpromotions.com</a></li></ul></div></div>
 <div class="pt"><h4>PARTNERS</h4><div id="pl"><span style="color:#888;font-size:14px">Partners will be listed here.</span></div></div>
 <div class="lg"><span>© 2026 Underground Promotions</span><span>
     <a href="privacy.html">Privacy</a> · 

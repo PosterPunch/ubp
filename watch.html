@@ -69,28 +69,28 @@ section{padding:64px 0}.about-hero{padding-top:120px}.about-content{grid-templat
 <div class="lk" id="lk">
     <a href="events.html">Events</a>
     <a href="fighters.html">Fighters</a>
-    <a href="watch.html">Watch</a>
+    <a href="watch.html">Watch</a><a href="behind-the-bell.html">Behind the Bell</a>
     <a href="shop.html">Shop</a>
     <a href="media.html">News</a>
     <a href="about.html">About</a>
-    <a class="btn f" href="events.html">Tickets</a>
+    <a class="btn f" href="tickets.html">Tickets</a>
 </div></div></nav>
 
 <main><header class="pi"><div class="w"><p class="eb">Pay-per-view</p><h1>Watch</h1><p class="l">Watch Underground Promotions fight nights live. Pick an event, buy access, and watch here on fight night.</p></div></header><section><div class="w"><div class="sh"><span>01</span><h2>Next stream</h2></div><div class="st" id="next"></div></div></section><section><div class="w"><div class="sh"><span>02</span><h2>Pay-per-view events</h2></div><div class="rl" id="all"></div></div></section><section><div class="w"><div class="sh"><span>03</span><h2>How it works</h2></div><div class="steps"><div><b>STEP 1</b><h3>Choose an event</h3><p>Pick the fight night you want to watch.</p></div><div><b>STEP 2</b><h3>Buy PPV access</h3><p>Check out on our store.</p></div><div><b>STEP 3</b><h3>Watch on fight night</h3><p>The stream opens on this page when the event begins.</p></div></div></div></section><section><div class="w"><div class="sh"><span>04</span><h2>Replays</h2></div><div class="empty"><b>No replays yet</b>Replays will appear here after each event, if they are offered.</div></div></section>
-<script src="data.js"></script><script>
+<script src="data.js"></script><script src="checkout.js"></script><script>
 /* Paste each event's embed URL from your streaming provider. The player only goes live inside the event window and only when a URL is set. */
 const STREAM={1:"",2:"",3:""},PRE=30*6e4,POST=6*36e5;
 const ph=e=>{const t=Date.now()-new Date(e.date);return t<-PRE?"Not live yet":t<=POST?"Event window":"Ended"};
 const pl=e=>{const t=Date.now()-new Date(e.date),on=t>=-PRE&&t<=POST&&STREAM[e.id];return`<div class="player">${on?`<iframe src="${STREAM[e.id]}" allow="autoplay; fullscreen" allowfullscreen title="${E(e.title)} stream"></iframe>`:`<div><span>${ph(e)}</span><b>${t>POST?"This event has ended":"Stream opens on fight night"}</b><span>${E(e.stream||"Stream details to be announced")}</span></div>`}</div>`};
 const live=EV.filter(e=>Date.now()-new Date(e.date)<=POST),n=live[0]||EV[EV.length-1];
-document.getElementById("next").innerHTML=`<div>${pl(n)}</div><div class="info"><span class="badge">Next PPV</span><h3>${E(n.title)}</h3><p>${fd(n,{weekday:"long",month:"long",day:"numeric",year:"numeric"})}${n.timed?" · First fight "+n.first:""}</p>${CD(n)}<div class="cta"><a class="btn f" href="${n.ppv}" target="_blank" rel="noopener">Buy PPV</a><a class="btn" href="${n.news}">Fight card</a></div></div>`;
-document.getElementById("all").innerHTML=EV.map(e=>`<article class="rc" id="event-${e.id}"><img src="${P[e.id]}" width="1200" height="1500" alt="${E(e.title)} poster" loading="lazy"><div><span class="badge o">${ph(e)}</span><h3>${E(e.title)}</h3><div class="mt2"><span><b>DATE</b>${fd(e,{month:"long",day:"numeric",year:"numeric"})}</span><span><b>EVENT</b>${E(e.chip)}</span>${e.stream?`<span><b>STREAM</b>${E(e.stream)}</span>`:""}</div><div class="cta"><a class="btn f" href="${e.ppv}" target="_blank" rel="noopener">Buy PPV</a><a class="btn" href="${e.news}">Fight card</a></div></div></article>`).join("");runCountdowns();
+document.getElementById("next").innerHTML=`<div>${pl(n)}</div><div class="info"><span class="badge">Next PPV</span><h3>${E(n.title)}</h3><p>${fd(n,{weekday:"long",month:"long",day:"numeric",year:"numeric"})}${n.timed?" · First fight "+n.first:""}</p>${CD(n)}<div class="cta"><a class="btn f" href="#" data-ppv="${n.id}">Buy PPV</a><a class="btn" href="${n.news}">Fight card</a></div></div>`;
+document.getElementById("all").innerHTML=EV.map(e=>`<article class="rc" id="event-${e.id}"><img src="${P[e.id]}" width="1200" height="1500" alt="${E(e.title)} poster" loading="lazy"><div><span class="badge o">${ph(e)}</span><h3>${E(e.title)}</h3><div class="mt2"><span><b>DATE</b>${fd(e,{month:"long",day:"numeric",year:"numeric"})}</span><span><b>EVENT</b>${E(e.chip)}</span>${e.stream?`<span><b>STREAM</b>${E(e.stream)}</span>`:""}</div><div class="cta"><a class="btn f" href="#" data-ppv="${e.id}">Buy PPV</a><a class="btn" href="${e.news}">Fight card</a></div></div></article>`).join("");runCountdowns();
 </script></main>
 
 <footer><div class="w"><div class="fg4"><div><img src="images/logo.png" alt="Underground Boxing Promotions" style="height:68px;margin-bottom:12px"><p style="color:#bbb;font-size:14px">Built for the fighters.<br>Driven by the fight.</p></div>
-<div><h4>EXPLORE</h4><ul><li><a href="events.html">Events</a></li><li><a href="fighters.html">Fighters</a></li><li><a href="watch.html">Watch</a></li><li><a href="shop.html">Shop</a></li><li><a href="media.html">News</a></li></ul></div>
-<div><h4>COMPANY</h4><ul><li><a href="about.html">About</a></li><li><a href="apply.html">Apply to fight</a></li><li><a href="#">Partners</a></li><li><a href="#">Contact</a></li><li><a href="#">FAQ</a></li></ul></div>
-<div><h4>FOLLOW</h4><ul><li style="color:#888">Social links added in admin</li></ul><h4 style="margin-top:20px">CONTACT</h4><ul><li style="color:#888">Email added in admin</li></ul></div></div>
+<div><h4>EXPLORE</h4><ul><li><a href="events.html">Events</a></li><li><a href="fighters.html">Fighters</a></li><li><a href="watch.html">Watch</a></li><li><a href="behind-the-bell.html">Behind the Bell</a></li><li><a href="tickets.html">Tickets</a></li><li><a href="shop.html">Shop</a></li><li><a href="media.html">News</a></li></ul></div>
+<div><h4>COMPANY</h4><ul><li><a href="about.html">About</a></li><li><a href="apply.html">Apply to fight</a></li></ul></div>
+<div><h4>FOLLOW</h4><ul><li><a href="https://www.instagram.com/ubppromotions/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://x.com/ubppromotions" target="_blank" rel="noopener">X</a></li><li><a href="https://www.youtube.com/@ubppromotions" target="_blank" rel="noopener">YouTube</a></li></ul><h4 style="margin-top:20px">CONTACT</h4><ul><li><a href="mailto:contact@undergroundpromotions.com">contact@undergroundpromotions.com</a></li></ul></div></div>
 <div class="pt"><h4>PARTNERS</h4><div id="pl"><span style="color:#888;font-size:14px">Partners will be listed here.</span></div></div>
 <div class="lg"><span>© 2026 Underground Promotions</span><span>
     <a href="privacy.html">Privacy</a> · 

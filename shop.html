@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shop | Underground Promotions</title>
+<meta name="description" content="Official Underground Promotions fight equipment and merchandise.">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/bsy6mwh.css">
 <meta name="theme-color" content="#0A0A0A">
@@ -69,28 +70,26 @@ section{padding:64px 0}.about-hero{padding-top:120px}.about-content{grid-templat
 <div class="lk" id="lk">
     <a href="events.html">Events</a>
     <a href="fighters.html">Fighters</a>
-    <a href="watch.html">Watch</a>
+    <a href="watch.html">Watch</a><a href="behind-the-bell.html">Behind the Bell</a>
     <a href="shop.html">Shop</a>
     <a href="media.html">News</a>
     <a href="about.html">About</a>
-    <a class="btn f" href="events.html">Tickets</a>
+    <a class="btn f" href="tickets.html">Tickets</a>
 </div></div></nav>
 
-<main><header class="pi"><div class="w"><p class="eb">Official merch</p><h1>Shop</h1><p class="l">Underground Promotions apparel and fight night merchandise.</p></div></header><section><div class="w"><div class="sh"><span>01</span><h2>Products</h2></div><div class="chips" id="ch"></div><div class="fl" id="pg"></div></div></section>
+<main><header class="pi"><div class="w"><p class="eb">Official merch</p><h1>Shop</h1><p class="l">Official Underground Promotions equipment and merchandise.</p></div></header><section><div class="w"><div class="sh"><span>01</span><h2>Products</h2></div><div class="rl" id="pg"></div></div></section>
 <script>
-/* ADD PRODUCTS HERE, e.g. {name:"Product name",price:"$00.00",cat:"Apparel",img:"images/product1.jpg",url:"https://your-store-link",stock:true}. Images should be 4:5. Checkout happens on your store link; no fake cart. */
-const PRODUCTS=[],CATS=["Apparel","Event merchandise","Accessories","Limited releases"];let cat="";
+/* ADD PRODUCTS to this list. Images are 4:5. Orders happen on the product link; there is no fake cart. */
+const PRODUCTS=[{tag:"UBP Promotions × Ring Pro",name:"Official Fight Gloves",date:"December 5, 2026",price:"$100.00",badge:"Official UBP Fight Equipment",img:"images/ring-pro-gloves.jpg",
+desc:"UBP Promotions has officially partnered with Ring Pro to provide boxing gloves for our upcoming fight event.",note:"Approved fight glove weights: 10 oz – 12 oz. All gloves are subject to event inspection.",cta:"Order your gloves",url:"https://undergroundboxingorganization.com/products/pro-fight-gloves"}];
 const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function draw(){document.getElementById("ch").innerHTML=["All",...CATS].map(c=>`<button class="${(c==="All"?"":c)===cat?"on":""}" data-c="${c==="All"?"":c}">${c}</button>`).join("");
-const l=PRODUCTS.filter(p=>!cat||p.cat===cat);
-document.getElementById("pg").innerHTML=l.length?l.map(p=>`<article class="fcd"><div class="p" style="padding:0"><img src="${E(p.img)}" alt="${E(p.name)}" width="800" height="1000" style="width:100%;aspect-ratio:4/5;object-fit:cover"></div><div class="b"><h3>${E(p.name)}</h3><span class="rec">${E(p.price)}</span>${p.stock===false?'<span class="badge o">Sold out</span>':`<a class="btn f" href="${E(p.url)}" target="_blank" rel="noopener" style="margin-top:8px">Buy now</a>`}</div></article>`).join(""):'<div class="empty" style="grid-column:1/-1"><b>Merch coming soon</b>Our first products will appear here. Check back soon.</div>'}
-document.getElementById("ch").onclick=e=>{const b=e.target.closest("[data-c]");if(b){cat=b.dataset.c;draw()}};draw();
+document.getElementById("pg").innerHTML=PRODUCTS.length?PRODUCTS.map(p=>`<article class="rc"><img src="${E(p.img)}" width="800" height="1000" alt="${E(p.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="ph45" style="display:none">UBP</div><div><p class="eb">${E(p.tag)}</p><h3>${E(p.name)}</h3><div class="mt2"><span><b>DATE</b>${E(p.date)}</span><span><b>BADGE</b>${E(p.badge)}</span></div><p style="color:#ccc;max-width:60ch;margin-bottom:12px">${E(p.desc)}</p><p style="font-size:clamp(34px,5vw,52px);font-weight:900;color:var(--gold);line-height:1;margin-bottom:12px">${E(p.price)}</p><p class="fine" style="margin:0 0 18px">${E(p.note)}</p><div class="cta"><a class="btn f" href="${E(p.url)}" target="_blank" rel="noopener">${E(p.cta)}</a></div></div></article>`).join(""):'<div class="empty"><b>Merch coming soon</b>Check back soon.</div>';
 </script></main>
 
 <footer><div class="w"><div class="fg4"><div><img src="images/logo.png" alt="Underground Boxing Promotions" style="height:68px;margin-bottom:12px"><p style="color:#bbb;font-size:14px">Built for the fighters.<br>Driven by the fight.</p></div>
-<div><h4>EXPLORE</h4><ul><li><a href="events.html">Events</a></li><li><a href="fighters.html">Fighters</a></li><li><a href="watch.html">Watch</a></li><li><a href="shop.html">Shop</a></li><li><a href="media.html">News</a></li></ul></div>
-<div><h4>COMPANY</h4><ul><li><a href="about.html">About</a></li><li><a href="apply.html">Apply to fight</a></li><li><a href="#">Partners</a></li><li><a href="#">Contact</a></li><li><a href="#">FAQ</a></li></ul></div>
-<div><h4>FOLLOW</h4><ul><li style="color:#888">Social links added in admin</li></ul><h4 style="margin-top:20px">CONTACT</h4><ul><li style="color:#888">Email added in admin</li></ul></div></div>
+<div><h4>EXPLORE</h4><ul><li><a href="events.html">Events</a></li><li><a href="fighters.html">Fighters</a></li><li><a href="watch.html">Watch</a></li><li><a href="behind-the-bell.html">Behind the Bell</a></li><li><a href="tickets.html">Tickets</a></li><li><a href="shop.html">Shop</a></li><li><a href="media.html">News</a></li></ul></div>
+<div><h4>COMPANY</h4><ul><li><a href="about.html">About</a></li><li><a href="apply.html">Apply to fight</a></li></ul></div>
+<div><h4>FOLLOW</h4><ul><li><a href="https://www.instagram.com/ubppromotions/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://x.com/ubppromotions" target="_blank" rel="noopener">X</a></li><li><a href="https://www.youtube.com/@ubppromotions" target="_blank" rel="noopener">YouTube</a></li></ul><h4 style="margin-top:20px">CONTACT</h4><ul><li><a href="mailto:contact@undergroundpromotions.com">contact@undergroundpromotions.com</a></li></ul></div></div>
 <div class="pt"><h4>PARTNERS</h4><div id="pl"><span style="color:#888;font-size:14px">Partners will be listed here.</span></div></div>
 <div class="lg"><span>© 2026 Underground Promotions</span><span>
     <a href="privacy.html">Privacy</a> · 

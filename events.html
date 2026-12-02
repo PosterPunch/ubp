@@ -69,11 +69,11 @@ section{padding:64px 0}.about-hero{padding-top:120px}.about-content{grid-templat
 <div class="lk" id="lk">
     <a href="events.html">Events</a>
     <a href="fighters.html">Fighters</a>
-    <a href="watch.html">Watch</a>
+    <a href="watch.html">Watch</a><a href="behind-the-bell.html">Behind the Bell</a>
     <a href="shop.html">Shop</a>
     <a href="media.html">News</a>
     <a href="about.html">About</a>
-    <a class="btn f" href="events.html">Tickets</a>
+    <a class="btn f" href="tickets.html">Tickets</a>
 </div></div></nav>
 
 <main><header class="pi"><div class="w"><p class="eb">Fight nights</p><h1>Events</h1><p class="l">Every Underground Promotions event. The full fight card and event details are in each event’s news story.</p></div></header><section><div class="w"><div class="sh"><span>01</span><h2>Upcoming</h2></div><div class="rl" id="up"></div></div></section><section><div class="w"><div class="sh"><span>02</span><h2>Past events</h2></div><div class="empty"><b>No past events yet</b>Results and recaps will be posted here after each event.</div></div></section>
@@ -81,13 +81,13 @@ section{padding:64px 0}.about-hero{padding-top:120px}.about-content{grid-templat
 const up=EV.filter(e=>new Date(e.date)>Date.now()-6*36e5);
 document.getElementById("up").innerHTML=up.length?up.map(e=>`<article class="rc" id="event-${e.id}"><img src="${P[e.id]}" width="1200" height="1500" alt="${E(e.title)} poster"><div><p class="eb">${E(e.chip)}</p><h3>${E(e.title)}</h3>
 <div class="mt2"><span><b>DATE</b>${fd(e,{weekday:"short",month:"long",day:"numeric",year:"numeric"})}</span><span><b>VENUE</b>${E(loc(e))}</span>${e.timed?`<span><b>DOORS</b>${e.doors}</span><span><b>FIRST FIGHT</b>${e.first}</span>`:""}</div>${CD(e)}
-<div class="cta"><a class="btn f" href="${e.tix}" target="_blank" rel="noopener">Buy tickets</a><a class="btn" href="${e.news}">Event details</a><a class="btn" href="watch.html#event-${e.id}">Watch PPV</a></div></div></article>`).join(""):'<div class="empty"><b>No upcoming events</b>New events will be announced soon.</div>';runCountdowns();
+<div class="cta"><a class="btn f" href="tickets.html?event=${e.id}">Buy tickets</a><a class="btn" href="${e.news}">Event details</a><a class="btn" href="watch.html#event-${e.id}">Watch PPV</a></div></div></article>`).join(""):'<div class="empty"><b>No upcoming events</b>New events will be announced soon.</div>';runCountdowns();
 </script></main>
 
 <footer><div class="w"><div class="fg4"><div><img src="images/logo.png" alt="Underground Boxing Promotions" style="height:68px;margin-bottom:12px"><p style="color:#bbb;font-size:14px">Built for the fighters.<br>Driven by the fight.</p></div>
-<div><h4>EXPLORE</h4><ul><li><a href="events.html">Events</a></li><li><a href="fighters.html">Fighters</a></li><li><a href="watch.html">Watch</a></li><li><a href="shop.html">Shop</a></li><li><a href="media.html">News</a></li></ul></div>
-<div><h4>COMPANY</h4><ul><li><a href="about.html">About</a></li><li><a href="apply.html">Apply to fight</a></li><li><a href="#">Partners</a></li><li><a href="#">Contact</a></li><li><a href="#">FAQ</a></li></ul></div>
-<div><h4>FOLLOW</h4><ul><li style="color:#888">Social links added in admin</li></ul><h4 style="margin-top:20px">CONTACT</h4><ul><li style="color:#888">Email added in admin</li></ul></div></div>
+<div><h4>EXPLORE</h4><ul><li><a href="events.html">Events</a></li><li><a href="fighters.html">Fighters</a></li><li><a href="watch.html">Watch</a></li><li><a href="behind-the-bell.html">Behind the Bell</a></li><li><a href="tickets.html">Tickets</a></li><li><a href="shop.html">Shop</a></li><li><a href="media.html">News</a></li></ul></div>
+<div><h4>COMPANY</h4><ul><li><a href="about.html">About</a></li><li><a href="apply.html">Apply to fight</a></li></ul></div>
+<div><h4>FOLLOW</h4><ul><li><a href="https://www.instagram.com/ubppromotions/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://x.com/ubppromotions" target="_blank" rel="noopener">X</a></li><li><a href="https://www.youtube.com/@ubppromotions" target="_blank" rel="noopener">YouTube</a></li></ul><h4 style="margin-top:20px">CONTACT</h4><ul><li><a href="mailto:contact@undergroundpromotions.com">contact@undergroundpromotions.com</a></li></ul></div></div>
 <div class="pt"><h4>PARTNERS</h4><div id="pl"><span style="color:#888;font-size:14px">Partners will be listed here.</span></div></div>
 <div class="lg"><span>© 2026 Underground Promotions</span><span>
     <a href="privacy.html">Privacy</a> · 
